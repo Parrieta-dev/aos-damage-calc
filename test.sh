@@ -1,0 +1,2 @@
+# PYTHONPATH=src añade a la lista de known paths src de tal manera que aunque los tests están en tests, pueda importar de forma más sencilla funciones y clases de src para ponerlas a prueba.
+PYTHONPATH=src python3 -m unittest discover -s tests
