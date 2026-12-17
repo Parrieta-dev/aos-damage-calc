@@ -9,7 +9,7 @@ Given an attacking unit and a defending unit, it answers questions like:
 - How likely is it that my Rat Ogor dies in return?
 
 ## Status
-🚧 Planning phase. See [PLAN.md](PLAN.md) for scope and roadmap and [TIMELOG.md](TIMELOG.md) for hours spent. (Personal files, they are on my gitignore)
+🚧 In development: phase 0 (setup) done!
 
 ## Features (planned)
 - Unit profiles (warscrolls) stored as JSON files, one file per unit, grouped by faction
@@ -46,7 +46,40 @@ aos-damage-calc/
 - `tkinter` (window). On WSL/Ubuntu: `sudo apt install python3-tk`
 
 ## Usage
-_TBD_
+
+### Set - Up
+
+#### 1. Clone the repository
+```bash
+git clone https://github.com/Parrieta-dev/aos-damage-calc.git
+cd aos-damage-calc
+```
+
+#### 2. Install system packages (Ubuntu / WSL)
+```bash
+sudo apt update
+sudo apt install python3-venv python3-tk
+```
+
+#### 3. Create the virtual environment and install dependencies
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+Activate the environment (`source .venv/bin/activate`) every time you open a new terminal.
+
+### Normal Use
+
+#### 1. Run the app
+```bash
+./main.sh
+```
+
+#### 2. Run the tests
+```bash
+./test.sh
+```
 
 ## Disclaimer
 This is an unofficial fan project for personal use. It is not affiliated with or endorsed by Games Workshop. Warhammer Age of Sigmar and all related names are trademarks of Games Workshop Ltd. Unit data is entered manually as numeric profiles only; no rules text is reproduced.
