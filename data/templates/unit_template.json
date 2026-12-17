@@ -1,8 +1,10 @@
 {   
+    "name": "Template Unit",
+    "faction": "Templatious",
     "battle_profile": {
         "unit_size": 20,
         "points" : 150,
-        "base_size": ["x","y"],
+        "base_size": [25, 25],
         "can_be_reinforced": true
     },
     "key_words": {
@@ -14,32 +16,30 @@
         "control": 1,
         "health": 1,
         "save": 5,
-        "ward": false,
+        "ward": null,
         "weapons": {
-            "melee": {
-                "n_profiles": 2,
-                "weapon_profile_1": {
+            "melee": [
+                {
                     "name": "Rusty Weapons",
                     "attacks": 2,
                     "to_hit": 4,
                     "to_wound": 5,
                     "rend": 0,
                     "damage": 1,
-                    "modifiers": ["Crit (Auto-wound)"]
+                    "weapon_abilities": ["crit_auto_wound"]
                 },
-                "weapon_profile_2": {
+                {
                     "name": "Punch Dagger and Blade",
                     "attacks": 3,
                     "to_hit": 3,
                     "to_wound": 4,
                     "rend": 1,
                     "damage": 1,
-                    "modifiers": ["Crit (Mortal)"]
+                    "weapon_abilities": ["crit_mortal"]
                 }
-            },
-            "ranged": {
-                "n_profiles": 1,
-                "weapon_profile_1": {
+            ],
+            "ranged": [
+                {
                     "name": "Saboteur Bombs",
                     "range": 10,
                     "attacks": 2,
@@ -47,17 +47,18 @@
                     "to_wound": 2,
                     "rend": 0,
                     "damage": "D3",
-                    "modifiers": ["Anti-INFANTRY (+1 Rend)", "Shoot in Combat"] 
+                    "weapon_abilities": ["anti_infantry_rend_plus_1", "shoot_in_combat"] 
                 }
-            }
-        },
-        "abilities":{
-            "n_abilities": 1,
-            "ability_1":{
+            ]
+            },
+        "abilities": [
+            {
                 "name": "Seething Swarm",
+                "phase": "End Turn",
                 "trigger_conditions": ["End of Any Turn"],
                 "effects": "You can return D3 slain models to this unit."
             }
-        }
-    }    
-}
+            ]
+    }
+}   
+

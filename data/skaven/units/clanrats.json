@@ -1,4 +1,6 @@
 {   
+    "name": "Clanrats",
+    "faction": "Skaven",
     "battle_profile": {
         "unit_size": 20,
         "points" : 150,
@@ -14,29 +16,28 @@
         "control": 1,
         "health": 1,
         "save": 5,
-        "ward": false,
+        "ward": null,
         "weapons": {
-            "melee": {
-                "n_profiles": 1,
-                "weapon_profile_1": {
+            "melee":[
+                {
                     "name": "Rusty Weapons",
                     "attacks": 2,
                     "to_hit": 4,
                     "to_wound": 5,
                     "rend": 0,
                     "damage": 1,
-                    "modifiers": ["Crit (Auto-wound)"]
+                    "weapon_abilities": ["crit_auto_wound"]
                 }
-            },
-            "ranged": false
+            ],
+            "ranged": []
         },
-        "abilities":{
-            "n_abilities": 1,
-            "ability_1":{
-                "name": "Seething Swarm",
-                "trigger_conditions": ["End of Any Turn"],
-                "effects": "You can return D3 slain models to this unit."
-            }
-        }
-    }    
+        "abilities": [
+                {
+                    "name": "Seething Swarm",
+                    "phase": "End Turn",
+                    "trigger_conditions": ["End of Any Turn"],
+                    "effects": "You can return D3 slain models to this unit."
+                }
+            ]
+    }        
 }
