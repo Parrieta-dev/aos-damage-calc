@@ -1,3 +1,6 @@
+.venv/
+__pycache__/
+
+
 PLAN.md
 TIMELOG.md
-.venv/
