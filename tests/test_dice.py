@@ -22,10 +22,41 @@ class TestDiceDeclaration(unittest.TestCase):
             ("2D6",   Dice(2, 6, 0)),
             ("3D6+8", Dice(3, 6, 8)),
             ("D3-1",  Dice(1, 3, -1)),
-            ("2",    Dice(0, 0, 2))
+            ("2",     Dice(0, 0, 2)),
+            ("D6 + 1",Dice(1, 6, 1)),   # I've decided to allow spaces cause I think its easy someone puts them in cause its visually pleasing
         ]
         for text, expected in cases:
             with self.subTest(text=text):
                 self.assertEqual(Dice.parse(text), expected)
 
-    # def test_invalid_declaration(self):
+    def test_invalid_strings(self):
+        cases = [
+            "",
+            "abc",
+            "D",
+            "2D",
+            "D6+",
+            "D0",
+            "-2D6",
+            "D6+1+1",
+            "2D6D6",
+            "D0+1",
+            "-2D6+1",
+            "0",
+        ]
+        for text in cases:
+            with self.subTest(text=text):
+                with self.assertRaises(ValueError):
+                    Dice.parse(text)
+
+    def test_invalid_types(self):
+        cases = [
+            2.5,
+            None,
+            [6],
+            True,
+        ]
+        for value in cases:
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    Dice.parse(value)
