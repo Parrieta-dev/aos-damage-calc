@@ -1,3 +1,4 @@
+import random
 
 '''
 The dice information refers to anything the might be a dice, dices are in format D6/D3. 
@@ -39,7 +40,23 @@ class Dice:
         # An empty dice (0, 0, 0) is not allowed
         if self.count == 0 and self.sides == 0 and self.modifier == 0:
             raise ValueError("Empty dice (0, 0, 0) is not allowed")
-    
+
+    def roll(self):
+        result = 0
+
+        if self.count == 0:
+            result = self.modifier
+        else:
+            for _ in range(self.count):
+                result += random.randint(1, self.sides)
+
+            result += self.modifier
+
+        if result < 0:
+            result = 0
+                
+        return result
+
     @classmethod
     def parse(cls, info): # IMPORTANT! Since this is a class method, the first input is not self, but cls, and the return must be a instance of the class, since parse cant modify any dices.
         # First, no fun allowed, bools are a weird edge case that i ain't buying

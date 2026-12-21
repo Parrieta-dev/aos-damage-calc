@@ -60,3 +60,45 @@ class TestDiceDeclaration(unittest.TestCase):
             with self.subTest(value=value):
                 with self.assertRaises(ValueError):
                     Dice.parse(value)
+
+class TestDiceRolls(unittest.TestCase):
+    ROLLS = 1000   # cuántas tiradas hacer en cada test
+
+    def test_fixed_value_always_same(self):
+        dice = Dice(0, 0, 3)
+        for _ in range(self.ROLLS):
+            self.assertEqual(dice.roll(), 3)
+
+    def test_results_in_range(self):
+        cases = [
+            (Dice(1, 6, 0), 1, 6),    # D6
+            (Dice(2, 6, 1), 3, 13),   # 2D6+1
+            (Dice(1, 3, 2), 3, 5),    # D3+2
+            (Dice(1, 3, -1), 0, 2),   # D3-1 (and we test negative modifiers as well)
+            (Dice(1, 3, -3), 0, 0),   # In AoS you can't have negative rolls I believe, so they should default to 0
+            ]
+        for dice, minimum, maximum in cases:
+            with self.subTest(dice=dice):
+                for _ in range(self.ROLLS):
+                    result = dice.roll()
+                    self.assertGreaterEqual(result, minimum)
+                    self.assertLessEqual(result, maximum)
+
+    def test_all_faces_appear(self):
+        dice = Dice(1, 6, 0)
+        results = {dice.roll() for _ in range(self.ROLLS)}
+        self.assertEqual(results, {1, 2, 3, 4, 5, 6})
+
+    def test_all_faces_appear_same_amount(self):
+        # Each face of a D4 should come up about 25% of the time.
+        # With 5000 rolls, std dev = sqrt(5000 * 0.25 * 0.75) / 5000 ~= 0.0061
+        # Limit at 4 stdv: 0.25 +- 0.0245 -> allowed range 22.5%-27.5%
+        # Fails by bad luck ~1 in 2500 runs, catches a dice with 28% on one face.
+        rolls = 5000
+        dice = Dice(1, 4, 0)
+        results = [dice.roll() for _ in range(rolls)]
+        for face in [1, 2, 3, 4]:
+            with self.subTest(face=face):
+                share = results.count(face) / rolls
+                self.assertGreaterEqual(share, 0.225)
+                self.assertLessEqual(share, 0.275)
