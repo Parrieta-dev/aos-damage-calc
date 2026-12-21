@@ -41,7 +41,7 @@
             "ranged": [
                 {
                     "name": "Saboteur Bombs",
-                    "range": 10,
+                    "shoot_range": 10,
                     "attacks": 2,
                     "to_hit": 4,
                     "to_wound": 2,

@@ -47,7 +47,7 @@ Key_words are generally visualy divided in two rows, one with faction and subfac
 
 Weapon profile fields:
 - "name" - **str** - *required*: Weapon name as shown on the warscroll.
-- "range" - **int** - *required (ranged only)*: Maximum range in inches. Omitted in melee profiles.
+- "shoot_range" - **int** - *required (ranged only)*: Maximum range in inches. Omitted in melee profiles.
 - "attacks" - **int | str** - *required*: Attacks per model. Int for fixed values, dice string for random ones (e.g. "D6", "2D6").
 - "to_hit" - **int** - *required*: Minimum roll on a D6 to hit (4 means 4+).
 - "to_wound" - **int** - *required*: Minimum roll on a D6 to wound (4 means 4+).
